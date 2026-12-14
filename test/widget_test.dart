@@ -245,6 +245,8 @@ void main() {
       find.text('Access Denied: Admin privileges required'),
       findsOneWidget,
     );
+    expect(find.text('RESTRICTED ROUTE'), findsOneWidget);
+    expect(find.text('Switch to Admin'), findsOneWidget);
     expect(find.text('School Admin Financial Report'), findsNothing);
 
     // Dismiss the access denied dialog.
