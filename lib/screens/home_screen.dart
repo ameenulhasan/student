@@ -49,16 +49,12 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _isDialogShowing) return;
       _isDialogShowing = true;
-      showDialog<bool>(
+      showDialog<void>(
         context: context,
         builder: (dialogContext) => const _AccessDeniedDialog(),
-      ).then((switchedToAdmin) {
+      ).whenComplete(() {
         _isDialogShowing = false;
-        if (!mounted) return;
-        if (switchedToAdmin == true) {
-          context.read<RoleProvider>().setRole(UserRole.schoolAdmin);
-          context.go(AppRoutes.feeDefaulters);
-        } else {
+        if (mounted) {
           context.go(AppRoutes.home);
         }
       });
@@ -394,20 +390,12 @@ class _AccessDeniedDialog extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: <Widget>[
-                      TextButton(
-                        onPressed: () => Navigator.of(context).pop(false),
-                        child: const Text('OK'),
-                      ),
-                      const SizedBox(width: 8),
-                      FilledButton.icon(
-                        onPressed: () => Navigator.of(context).pop(true),
-                        icon: const Icon(Icons.admin_panel_settings_rounded),
-                        label: const Text('Switch to Admin'),
-                      ),
-                    ],
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: FilledButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text('OK'),
+                    ),
                   ),
                 ],
               ),
