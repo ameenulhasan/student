@@ -19,20 +19,20 @@ class StudentProvider extends ChangeNotifier {
     StudentModel(
       id: 'stu-1',
       rollNo: 1,
-      name: 'Aarav Sharma',
+      name: 'Sharma',
       guardianPhone: '+91 98765 43210',
     ),
     StudentModel(
       id: 'stu-2',
       rollNo: 2,
-      name: 'Maya Patel',
+      name: 'Maya',
       guardianPhone: null,
       isPresent: false,
     ),
     StudentModel(
       id: 'stu-3',
       rollNo: 3,
-      name: 'Liam Verma',
+      name: 'Verma',
       guardianPhone: '+91 91234 56789',
     ),
   ];
